@@ -42,6 +42,35 @@ If you are on Windows PowerShell, activate with:
 .venv\Scripts\Activate.ps1
 ```
 
+## Project layout
+
+```text
+fraud-simple-anomaly-detection/
+  app_streamlit.py
+  fraud_anomaly/
+    __init__.py
+    __main__.py
+    pipeline.py
+  sample_data/
+    transactions_sample.csv
+  requirements.txt
+  README.md
+  README.pdf
+  render_readme_pdf.py
+```
+
+- **`app_streamlit.py`**: Streamlit UI. Upload a CSV, run detection, view flagged transactions, download results.
+- **`fraud_anomaly/pipeline.py`**: Core anomaly detection logic.
+  - Reads a DataFrame
+  - Adds timestamp-derived features (`tx_hour`, `tx_dayofweek`, `tx_is_weekend`)
+  - Preprocesses features (imputation, scaling, one-hot encoding)
+  - Fits `IsolationForest` and outputs `anomaly_score` + `is_anomaly`
+- **`fraud_anomaly/__main__.py`**: CLI entrypoint (`python -m fraud_anomaly detect ...`).
+- **`fraud_anomaly/__init__.py`**: Package exports.
+- **`sample_data/transactions_sample.csv`**: Example input matching the expected schema.
+- **`requirements.txt`**: Python dependencies.
+- **`render_readme_pdf.py`**: Generates `README.pdf` from `README.md`.
+
 ## Input CSV
 
 Your CSV can contain any columns. A common fraud dataset schema is:
